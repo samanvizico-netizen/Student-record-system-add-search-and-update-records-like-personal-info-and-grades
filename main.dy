@@ -1,0 +1,48 @@
+students = {}
+
+while True:
+    print("\n1.Add  2.Search  3.Update  4.Display  5.Exit")
+    ch = input("Choice: ")
+
+    if ch == "1":
+        r = input("Roll: ")
+        if r in students:
+            print("Exists!")
+        else:
+            students[r] = {
+                "Name": input("Name: "),
+                "Age": input("Age: "),
+                "Grade": input("Grade: "),
+                "Course": input("Course: ")
+            }
+            print("Added!")
+
+    elif ch == "2":
+        r = input("Roll: ")
+        print(students.get(r, "Not found"))
+
+    elif ch == "3":
+        r = input("Roll: ")
+        if r in students:
+            students[r] = {
+                "Name": input("New Name: "),
+                "Age": input("New Age: "),
+                "Grade": input("New Grade: "),
+                "Course": input("New Course: ")
+            }
+            print("Updated!")
+        else:
+            print("Not found")
+
+    elif ch == "4":
+        if not students:
+            print("No records")
+        else:
+            for r, d in students.items():
+                print(r, d)
+
+    elif ch == "5":
+        break
+
+    else:
+        print("Invalid")
